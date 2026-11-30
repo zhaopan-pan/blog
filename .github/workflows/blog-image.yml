@@ -26,7 +26,9 @@ jobs:
         run: |
           pnpm install --frozen-lockfile
           pnpm check
-          pnpm build
+          build_time=$(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M:%S %z')
+          printf '[blog] build time: %s\n' "$build_time"
+          BLOG_BUILD_TIME="$build_time" pnpm build
           pnpm verify:migration
       - name: Smoke test the image
         shell: bash

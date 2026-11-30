@@ -15,6 +15,7 @@ const { name, seo, socialLocale, icons } = site;
 const origin = Astro.site ?? new URL(site.url);
 const url = canonical ? new URL(canonical, origin) : undefined;
 const pageTitle = isHome || title === name ? title : `${title} · ${name}`;
+const buildTime = import.meta.env.BLOG_BUILD_TIME;
 ---
 
 <meta charset='utf-8' />
@@ -49,4 +50,7 @@ const pageTitle = isHome || title === name ? title : `${title} · ${name}`;
     /* Use the system preference when storage is unavailable. */
   }
 </script>
+{buildTime && <script define:vars={{ buildTime }}>
+  console.info('[blog] build time:', buildTime);
+</script>}
 <script src='../scripts/theme.ts'></script>
