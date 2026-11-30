@@ -11,8 +11,7 @@
   --color-glass-muted: var(--glass-muted);
   --color-glass-hover: var(--glass-hover);
   --color-glass-accent: var(--glass-accent);
-  --font-site:
-    system-ui, -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-site: system-ui, -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
   --font-cabin: Georgia, 'Times New Roman', serif;
   --font-code: ui-monospace, 'SFMono-Regular', Consolas, monospace;
 }

@@ -1,46 +1,43 @@
 ---
-import SiteDock from '../components/SiteDock.astro'
-import SiteHead from '../components/SiteHead.astro'
-import type { Heading, ThemeSite } from '../types'
-import { themeCopy } from '../theme-copy.js'
-import '../styles/site.css'
+import SiteDock from '../components/SiteDock.astro';
+import SiteHead from '../components/SiteHead.astro';
+import type { Heading, ThemeSite } from '../types';
+import { themeCopy } from '../theme-copy.js';
+import '../styles/site.css';
 
 interface Props {
-  site: ThemeSite
-  title: string
-  description?: string
-  current?: string
-  headings?: readonly Heading[]
-  canonical?: string
-  article?: boolean
+  site: ThemeSite;
+  title: string;
+  description?: string;
+  current?: string;
+  headings?: readonly Heading[];
+  canonical?: string;
+  article?: boolean;
 }
 
-const { site, title, description, current, headings = [], canonical, article = false } = Astro.props
+const { site, title, description, current, headings = [], canonical, article = false } = Astro.props;
 ---
 
 <!doctype html>
-<html
-  lang={site.language}
-  data-theme-storage-key={site.themeStorageKey ?? `cabin-theme:${site.name}`}
->
+<html lang={site.language} data-theme-storage-key={site.themeStorageKey ?? `cabin-theme:${site.name}`}>
   <head>
     <SiteHead {site} {title} {description} {canonical} isHome={current === 'home'} {article} />
   </head>
   <body>
-    <a class="skip" href="#main">
+    <a class='skip' href='#main'>
       {themeCopy.nav.skip}
     </a>
     <SiteDock {site} {current} toc={headings.length > 0 ? { title, headings } : undefined} />
-    <main id="main" tabindex="-1">
+    <main id='main' tabindex='-1'>
       <slot />
     </main>
-    <footer class="site-footer">
-      <a href="/" lang={site.footer?.language}>
+    <footer class='site-footer'>
+      <a href='/' lang={site.footer?.language}>
         {site.footer?.name ?? site.name}
       </a>
       {site.footer?.copyright && (
         <>
-          <span aria-hidden="true">·</span>
+          <span aria-hidden='true'>·</span>
           <span lang={site.footer.language}>{site.footer.copyright}</span>
         </>
       )}

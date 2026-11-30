@@ -1,20 +1,20 @@
 ---
-import type { PostSummary } from '../types'
+import type { PostSummary } from '../types';
 
 interface Props {
-  posts: readonly PostSummary[]
-  language: string
+  posts: readonly PostSummary[];
+  language: string;
 }
 
-const { posts, language } = Astro.props
+const { posts, language } = Astro.props;
 const dateLabel = new Intl.DateTimeFormat(language, {
   month: 'long',
   day: 'numeric',
   timeZone: 'UTC',
-})
+});
 ---
 
-<ul class="entries">
+<ul class='entries'>
   {posts.map(({ href, title, date }) => (
     <li>
       <a href={href}>

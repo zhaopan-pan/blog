@@ -45,6 +45,6 @@ const config = {
     sizes: '144x144',
     type: 'image/png',
   },
-}
+};
 
-export default config
+export default config;

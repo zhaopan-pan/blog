@@ -1,5 +1,5 @@
-import type { APIRoute } from 'astro'
-import { siteConfig } from '../lib/config'
+import type { APIRoute } from 'astro';
+import { siteConfig } from '../lib/config';
 
 export const GET: APIRoute = () =>
   new Response(
@@ -14,5 +14,5 @@ export const GET: APIRoute = () =>
       display: 'standalone',
       ...(siteConfig.manifestIcon ? { icons: [siteConfig.manifestIcon] } : {}),
     }),
-    { headers: { 'Content-Type': 'application/manifest+json; charset=UTF-8' } },
-  )
+    { headers: { 'Content-Type': 'application/manifest+json; charset=UTF-8' } }
+  );
