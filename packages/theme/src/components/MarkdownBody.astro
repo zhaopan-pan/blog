@@ -1,10 +1,10 @@
 ---
-import Mermaid from './Mermaid.astro'
+import Mermaid from './Mermaid.astro';
 interface Props {
-  document: { html: string; mermaid?: boolean }
+  document: { html: string; mermaid?: boolean };
 }
-const { document } = Astro.props
+const { document } = Astro.props;
 ---
 
-<div class="prose" set:html={document.html} />
+<div class='prose' set:html={document.html} />
 {document.mermaid && <Mermaid />}

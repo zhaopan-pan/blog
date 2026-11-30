@@ -24,9 +24,9 @@ export const themeCopy = {
   },
   archive: {
     /** @param {number} count */
-    description: (count) => `${count} 篇文章，按发表年份归档`,
+    description: count => `${count} 篇文章，按发表年份归档`,
     /** @param {number} count */
-    count: (count) => `${count} 篇`,
+    count: count => `${count} 篇`,
   },
   post: {
     archive: '文章归档',
@@ -55,4 +55,4 @@ export const themeCopy = {
     home: '返回首页',
   },
   callouts: { tip: '提示', warning: '注意', danger: '警告', details: '' },
-}
+};

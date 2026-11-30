@@ -6,6 +6,6 @@ export const iconMarkup = {
   moon: '<path d="M20.9 13.2A9 9 0 0 1 10.8 3.1 9 9 0 1 0 20.9 13.2Z"/>',
   arrow: '<path d="M5 12h14m-5-5 5 5-5 5"/>',
   tocLines: '<path d="M5 7h14M5 12h10M5 17h12"/>',
-} as const
+} as const;
 
-export type IconName = keyof typeof iconMarkup
+export type IconName = keyof typeof iconMarkup;
